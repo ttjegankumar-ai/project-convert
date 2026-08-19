@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unit Converter</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #container {
+            width: 400px;
+            padding: 35px;
+            background-color: #1e293b;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        #heading {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        #conversion {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        #display {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #6366f1;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <h2 id="heading">Unit Converter</h2>
+
+        <select id="conversion">
+
+            <option value="celsius">Celsius → Fahrenheit</option>
+
+            <option value="rupees">Rupees → Dollar</option>
+
+            <option value="minutes">Minutes → Hours</option>
+
+            <option value="kg">KG → Gram</option>
+
+            <option value="km">KM → Meter</option>
+
+        </select>
+
+        <input
+            type="text"
+            id="display"
+            placeholder="Enter value"
+        >
+
+        <button onclick="buttonclick()">
+            Convert
+        </button>
+
+        <div id="result">
+            Output here
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function buttonclick() {
+
+            let displays =
+                Number(document.getElementById("display").value);
+
+            let conversion =
+                document.getElementById("conversion").value;
+
+            let result = "";
+
+
+            // Celsius to Fahrenheit
+
+            if (conversion == "celsius") {
+
+                let fahrenheit =
+                    (displays * 9 / 5) + 32;
+
+                result =
+                    fahrenheit.toFixed(2) + " °F";
+            }
+
+
+            // Rupees to Dollar
+
+            else if (conversion == "rupees") {
+
+                let dollar =
+                    displays / 83;
+
+                result =
+                    "$ " + dollar.toFixed(2);
+            }
+
+
+            // Minutes to Hours
+
+            else if (conversion == "minutes") {
+
+                let hour =
+                    displays / 60;
+
+                result =
+                    hour.toFixed(2) + " Hours";
+            }
+
+
+            // KG to Gram
+
+            else if (conversion == "kg") {
+
+                let gram =
+                    displays * 1000;
+
+                result =
+                    gram + " Grams";
+            }
+
+
+            // KM to Meter
+
+            else if (conversion == "km") {
+
+                let meter =
+                    displays * 1000;
+
+                result =
+                    meter + " Meters";
+            }
+
+
+            document.getElementById("result").innerHTML =
+                result;
+
+        }
+
+    </script>
+
+</body>
+</html>
